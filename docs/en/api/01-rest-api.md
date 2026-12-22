@@ -1,4 +1,4 @@
-**English** · [简体中文](../../zh-cn/api/01-rest-api.md)
+**English** · [简体中文](../../zh-cn/api/01-rest-api.md) · [বাংলা: Python উদাহরণ](../../bn/api/01-python-example.md)
 
 # API reference
 
@@ -33,17 +33,13 @@ Any OpenAI-compatible client works (Anthropic / Claude clients too — see [Anth
 ```python
 from openai import OpenAI
 
-client = OpenAI(
-    base_url="http://localhost:3001/v1",
-    api_key="freellmapi-your-unified-key",
-)
+client = OpenAI(base_url="http://localhost:3001/v1", api_key="freellmapi-...")
 
 resp = client.chat.completions.create(
-    model="auto",  # let the router pick; or specify e.g. "gemini-2.5-flash"
-    messages=[{"role": "user", "content": "Summarise the fall of Rome in one sentence."}],
+    model="gemini-3.5-flash",
+    messages=[{"role": "user", "content": "Hello!"}],
 )
 print(resp.choices[0].message.content)
-print("Routed via:", resp.headers.get("x-routed-via"))
 ```
 
 **curl**
